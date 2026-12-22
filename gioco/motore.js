@@ -763,7 +763,9 @@ class Motore{
   camionTorna(){const h=this.camionHome;this.camionG.visible=this.camionLab.visible=true;this.camionCarico(0);this._posCamion(h.x,h.z,h.ang,true);this._arrivo=false;}
   setCamion(nuovo){nuovo=!!nuovo;if(nuovo===this.camionNuovo)return;const o=this.camionG,g=nuovo?LM().camion():LM().camionClassico();g.visible=o.visible;g.rotation.order='YXZ';this.scene.remove(o);this.scene.add(g);this.camionG=g;this.camionNuovo=nuovo;const c=o.userData.carico;this.camionCarico(c&&c.visible?1:0);this._sospensioni(0,true);}
   camionCarico(f){const c=this.camionG.userData.carico;if(c)c.visible=f>0;}
-  camionVia(){this.setGuida(false);this.camionG.visible=this.camionLab.visible=false;this.camion.x=this.camion.z=1e6;const gx=-40.2,gz=-93.6;this.pos.set(gx,Y(gx,gz),gz);}
+  camionVia(){this.setGuida(false);this.camionG.visible=this.camionLab.visible=false;this.camion.x=this.camion.z=1e6;this.alCancelloAPiedi();}
+  // a piedi, appena dentro il cancello e rivolto verso le piante
+  alCancelloAPiedi(){const q=this.spawn,c=this.centroPiante();this.pos.set(q.x,Y(q.x,q.z),q.z);this.face=Math.atan2(c.x-q.x,c.z-q.z);this.yaw=this.face+Math.PI;}
   setGuida(on){on=!!on;if(on===!!this.guida)return;this.guida=on;this.uomo.visible=!on;this.keys={};
     if(on){this.pos.set(this.camion.x,Y(this.camion.x,this.camion.z),this.camion.z);this.face=this.camionG.rotation.y;this.dist=Math.max(this.dist,14);this._arrivo=false;}
     else{const rx=Math.cos(this.face),rz=-Math.sin(this.face);const p=this._collidi(this.pos.x+rx*2.4,this.pos.z+rz*2.4)||this._collidi(this.pos.x-rx*2.4,this.pos.z-rz*2.4);if(p){this.pos.x=p[0];this.pos.z=p[1];}this.dist=Math.min(this.dist,10);}
@@ -955,6 +957,7 @@ class Motore{
       if(L>0.05){
         const fx=-Math.sin(this.yaw),fz=-Math.cos(this.yaw),rx=-fz,rz=fx;
         const dx=fx*iz+rx*ix,dz=fz*iz+rz*ix,sp=3.3*(this.meteo.pioggia?0.72:1)*(k.shift?4.8:1)*(this.inTrattore?1.9:1)*(this.guida?2.6:1)*(Math.hypot(this.joy.x,this.joy.y)>0.05?2:1)*Math.min(1,L);
+        if(!this.guida&&!dentro(this.pos.x,this.pos.z,D.poly))this.alCancelloAPiedi();
         let nx=this.pos.x+dx*sp*dt,nz=this.pos.z+dz*sp*dt;
         let r=this._collidi(nx,nz)||this._collidi(nx,this.pos.z)||this._collidi(this.pos.x,nz);
         if(r){this.pos.x=r[0];this.pos.z=r[1];}
