@@ -1040,6 +1040,9 @@ class Component extends DCLogic {
   // ---- accesso adottanti
   alberoGioco(a){ const N=this.N0; a=parseInt(a,10)||0; if(!a) return null; return N.includes(a)?a:N[(a-1)%N.length]; }
     giocaOspite(){ this.utente={u:'_ospite',nome:'Ospite',ospite:true}; try{ localStorage.setItem('limoneto-sessione',JSON.stringify(this.utente)); }catch(e){} this.applicaProfilo(); this.setState({loginErr:'',loginP:'',schermata:'titolo'}); }
+  // la classifica ha un suo script: il permesso per scriverci arriva a parte, senza far aspettare chi entra
+  async chiaveClassifica(url,u,p){ try{ const j=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({azione:'login',utente:u,password:p})}).then(r=>r.json());
+    if(j&&j.ok&&j.token&&this.utente&&this.utente.u===u){ this.utente={...this.utente,token:j.token,url}; try{ localStorage.setItem('limoneto-sessione',JSON.stringify(this.utente)); }catch(e){} } }catch(e){} }
   segnaOspite(r){ if(!this.utente||!this.utente.ospite) return; const S=this.S; S.recOspite=(S.recOspite||[]).concat([{...r,nome:'Tu (ospite)',io:true}]).slice(-60); this.persist(); }
   // livello dell'adozione: arriva dallo script (colonna pacchetto); altrimenti si ricava dal nome della formula
   livello(){ const u=this.utente; if(!u||u.ospite) return null; const l=String(u.livello||'').toLowerCase(); if(['bronzo','argento','oro'].includes(l)) return l;
@@ -1065,7 +1068,18 @@ class Component extends DCLogic {
     try{
       let prof=null, attesa=false;
       const cfg=await fetch('accesso-sito.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-      if(cfg&&cfg.url){
+      // l'accesso passa dallo script del sito (stesse credenziali dell'area riservata): da lì arrivano anche formula e pagamento
+      if(cfg&&cfg.sito){ try{
+        const ac=window.AbortController?new AbortController():null, tm=setTimeout(()=>ac&&ac.abort(),15000);
+        const j=await fetch(cfg.sito,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({azione:'accedi',numero:u,password:p}),signal:ac?ac.signal:undefined}).then(r=>r.json()); clearTimeout(tm);
+        const d=j&&j.ok&&j.dati;
+        if(d&&d.pagamento==='attesa') attesa=true;
+        else if(d){ const per={20:'bronzo',30:'bronzo',40:'argento',75:'argento',80:'oro',130:'oro'}[Math.round(+d.importo||0)];
+          prof={u,nome:d.nomePianta||d.nomeProposto||d.adottante||u,albero:parseInt(d.numero,10)||null,formula:d.formula||'Vicino di casa',livello:per||d.targa||''};
+          if(cfg.url) this.chiaveClassifica(cfg.url,u,p); }
+        else if(j&&/Troppi tentativi/.test(j.errore||'')){ this.setState({loginBusy:false,loginErr:j.errore}); return; }
+      }catch(e){} }
+      if(!prof&&!attesa&&cfg&&cfg.url){
         try{
           const ac=window.AbortController?new AbortController():null, tm=setTimeout(()=>ac&&ac.abort(),7000);
           const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({azione:'login',utente:u,password:p}),signal:ac?ac.signal:undefined});
