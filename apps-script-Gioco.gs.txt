@@ -48,6 +48,8 @@ function login(d) {
   if (k < 0) return { ok: false };
   const riga = A.righe[k];
   const email = norm(riga[A.col('email')]);
+  // scelta fatta ma non ancora pagata: niente privilegi, il gioco propone l'ingresso gratis
+  if (norm(A.col('pagamento') >= 0 ? riga[A.col('pagamento')] : '') === 'attesa') return { ok: false, attesa: true };
   const val = (T, r, k) => { const i = T.col(k); return i >= 0 ? r[i] : ''; };
   let albero = Number(val(A, riga, 'albero')) || null, nome = String(val(A, riga, 'adottante') || ''), varieta = '';
   const B = tabella(SCHEDA_ALBERI);
@@ -57,7 +59,7 @@ function login(d) {
     nome = String(val(B, ra, 'nomePianta') || val(B, ra, 'nomeProposto') || nome || '');
     varieta = String(val(B, ra, 'varieta') || '');
   }
-  return { ok: true, nome: nome || u, albero, formula: String(val(A, riga, 'formula') || ''), varieta, token: firma(u) };
+  return { ok: true, nome: nome || u, albero, formula: String(val(A, riga, 'formula') || ''), livello: norm(val(A, riga, 'pacchetto')), varieta, token: firma(u) };
 }
 
 function foglioClassifica() {

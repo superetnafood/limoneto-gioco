@@ -54,7 +54,7 @@ Esegui il deploy**. L'URL resta lo stesso. I punteggi vanno nella scheda nuova *
 
 ## Accesso degli adottanti (a mano, se non usi il foglio)
 
-Il gioco si apre solo con nome utente e password. Sono gli stessi dati che mandi
+Il gioco è gratis per tutti ("Gioca gratis"). Nome utente e password servono agli adottanti per avere i privilegi. Sono gli stessi dati che mandi
 agli adottanti via mail per l'area riservata del sito.
 
 1. Quando mandi la mail a un nuovo adottante, apri la pagina **Accessi gioco** del progetto.

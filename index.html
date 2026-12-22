@@ -98,12 +98,17 @@
           <span style="font-size:14px;color:oklch(0.9 0.04 140);white-space:nowrap">Il gioco del limoneto</span>
         </div>
       </div>
-      <div style="padding:28px 36px 0;display:flex;flex-direction:column;gap:var(--space-3)">
-        <span style="font-size:15px;color:oklch(0.9 0.15 98)">Area riservata · Adotta un limone</span>
-        <h1 style="margin:0;font-family:var(--font-heading);font-weight:600;font-size:clamp(38px,7vw,50px);line-height:1.04;text-wrap:balance">Entra nel <em style="font-style:normal;font-weight:700;color:oklch(0.9 0.17 98)">tuo limoneto</em></h1>
-        <p style="margin:0;font-size:18px;line-height:1.45;max-width:38ch;text-wrap:pretty">Il gioco è per chi ha adottato un albero. Entra con il tuo nome utente e la tua password: sono gli stessi dell'area riservata del sito.</p>
+      <div style="padding:14px 36px 0;display:flex;flex-direction:column;gap:var(--space-3)">
+        <h1 style="margin:0;font-family:var(--font-heading);font-weight:600;font-size:clamp(36px,7vw,48px);line-height:1.04;text-wrap:balance">Entra nel <em style="font-style:normal;font-weight:700;color:oklch(0.9 0.17 98)">limoneto</em></h1>
+        <p style="margin:0;font-size:18px;line-height:1.45;max-width:38ch;text-wrap:pretty">Il gioco è gratis. Non serve registrarsi: si comincia subito.</p>
+        <button class="btn" onClick="{{ giocaOspite }}" style="align-self:flex-start;background:oklch(0.5 0.24 262);color:oklch(0.86 0.17 90);border:3px solid oklch(0.82 0.17 88);font-family:var(--font-heading);font-weight:700;font-size:24px;min-height:62px;padding:0 36px;border-radius:999px;white-space:nowrap">Gioca gratis</button>
       </div>
-      <div style="padding:26px 36px 0;display:flex;flex-direction:column;gap:var(--space-3);max-width:420px">
+      <div style="margin:30px 36px 0;border-top:1px solid rgba(255,255,255,0.35)"></div>
+      <div style="padding:20px 36px 0;display:flex;flex-direction:column;gap:6px">
+        <h2 style="margin:0;font-family:var(--font-heading);font-weight:600;font-size:25px;line-height:1.15">Hai adottato un albero?</h2>
+        <p style="margin:0;font-size:17px;line-height:1.45;max-width:38ch;text-wrap:pretty">Entra con i dati dell'area riservata: trovi il tuo albero con l'anello d'oro, più dobloni e il tuo posto in classifica.</p>
+      </div>
+      <div style="padding:16px 36px 0;display:flex;flex-direction:column;gap:var(--space-3);max-width:420px">
         <div style="display:flex;flex-direction:column;gap:6px">
           <label for="login-utente" style="font-size:15px">Nome utente</label>
           <input id="login-utente" class="input" value="{{ loginU }}" onChange="{{ onLoginU }}" onKeyDown="{{ onLoginKey }}" type="text" inputmode="text" placeholder="es. mario.rossi" autocomplete="username" autocapitalize="none" spellcheck="false" style="background:#ffffff;color:oklch(0.47 0.14 148);border-color:#ffffff;font-size:19px;min-height:52px"></input>
@@ -119,7 +124,7 @@
       </div>
       <div style="margin-top:auto;padding:40px 36px 24px;display:flex;flex-direction:column;gap:var(--space-2);font-size:15px">
         <span>Hai perso la password? <a href="https://wa.me/393515286188" target="_blank" rel="noopener" style="color:oklch(0.9 0.15 98)">Scrivimi su WhatsApp</a></span>
-        <span>Non hai ancora un albero? <a href="https://www.superetnafood.it/adotta.html" target="_blank" rel="noopener" style="color:oklch(0.9 0.15 98)">Scopri come adottarne uno →</a></span>
+        <div style="border:1px solid rgba(255,255,255,0.4);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:3px"><strong style="font-size:15px">Per i grandi</strong><span style="font-size:15px;line-height:1.4">Questo limoneto esiste davvero, ad Acireale. <a href="https://www.superetnafood.it/adotta.html" target="_blank" rel="noopener" style="color:oklch(0.9 0.15 98)">Come funziona l'adozione →</a></span></div>
         <span style="font-size:14px;color:oklch(0.9 0.04 140)">Super Etna Food — azienda agricola Antonio Grasso · Acireale (CT)</span>
       </div>
     </div>
@@ -151,14 +156,23 @@
       </div>
       <div style="padding:20px clamp(16px,6vw,36px) 0;display:flex;flex-direction:column;gap:var(--space-2)">
         <span style="font-family:var(--font-heading);font-weight:600;font-size:26px;line-height:1.2">Ciao {{ nome }}</span>
-        <span style="font-size:16px;color:oklch(0.9 0.04 140)">Il tuo albero è il n. {{ alberoSito }}: nel limoneto ha l'anello d'oro.</span>
+        <sc-if value="{{ haAlbero }}" hint-placeholder-val="{{ true }}">
+          <span style="align-self:flex-start;background:oklch(0.86 0.17 92);color:#2A2400;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700">Adottante · {{ livelloTxt }}</span>
+          <span style="font-size:16px;color:oklch(0.9 0.04 140)">Il tuo albero è il n. {{ alberoSito }}: nel limoneto ha l'anello d'oro.</span>
+        </sc-if>
+        <sc-if value="{{ isOspite }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size:16px;line-height:1.45;color:oklch(0.9 0.04 140)">Giochi gratis come ospite. I progressi restano su questo dispositivo.</span>
+        </sc-if>
       </div>
       <div style="padding:24px clamp(16px,6vw,36px) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)">
         <div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-heading);font-weight:600;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">{{ soldiNum }}</span><span style="font-size:15px">dobloni</span></div>
         <div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-heading);font-weight:600;font-size:40px;line-height:1;color:oklch(0.9 0.15 98);font-variant-numeric:tabular-nums">{{ pianteTxt }}</span><span style="font-size:15px">alberi</span></div>
       </div>
+      <sc-if value="{{ isOspite }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:24px clamp(16px,6vw,36px) 0"><div style="border:1px solid rgba(255,255,255,0.4);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:3px"><strong style="font-size:15px">Per i grandi</strong><span style="font-size:15px;line-height:1.4">Questo limoneto esiste davvero, ad Acireale. <a href="https://www.superetnafood.it/adotta.html" target="_blank" rel="noopener" style="color:oklch(0.9 0.15 98)">Come funziona l'adozione →</a></span></div></div>
+      </sc-if>
       <div style="margin-top:auto;padding:32px clamp(16px,6vw,36px) 24px;display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center">
-        <button class="btn btn-ghost" onClick="{{ esci }}" style="color:#ffffff;font-size:16px;min-height:44px;padding:0 22px;white-space:nowrap;border:2px solid #ffffff;border-radius:999px" style-hover="background:rgba(255,255,255,0.12)">Esci</button>
+        <button class="btn btn-ghost" onClick="{{ esci }}" style="color:#ffffff;font-size:16px;min-height:44px;padding:0 22px;white-space:nowrap;border:2px solid #ffffff;border-radius:999px" style-hover="background:rgba(255,255,255,0.12)">{{ esciLabel }}</button>
         <button class="btn btn-ghost" onClick="{{ ricomincia }}" style="color:#ffffff;font-size:15px;min-height:44px;padding:0 22px;border:2px solid #ffffff;border-radius:999px;white-space:nowrap;flex-shrink:0" style-hover="background:rgba(255,255,255,0.12)">{{ resetLabel }}</button>
       </div>
     </div>
@@ -702,11 +716,14 @@
       <sc-if value="{{ classificaVuota }}" hint-placeholder-val="{{ false }}">
         <p style="margin:0;font-size:18px;font-style:italic">Nessun record ancora. Gioca una giornata e salva il punteggio.</p>
       </sc-if>
+      <sc-if value="{{ isOspite }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0;font-size:16px;line-height:1.45">Il tuo punteggio lo vedi solo tu, su questo dispositivo. Nella classifica di tutti compaiono gli adottanti.</p>
+      </sc-if>
       <table class="table" style="font-size:17px">
         <thead><tr><th>#</th><th>Nome</th><th>Mansione</th><th>Tempo</th><th style="text-align:right">{{ classColPunti }}</th></tr></thead>
         <tbody>
           <sc-for list="{{ classifica }}" as="c" hint-placeholder-count="0">
-            <tr><td>{{ c.pos }}</td><td>{{ c.nome }}</td><td>{{ c.missione }}</td><td style="font-variant-numeric:tabular-nums">{{ c.tempo }}</td><td style="text-align:right;font-variant-numeric:tabular-nums;font-weight:600">{{ c.punti }}</td></tr>
+            <tr style="background:{{ c.bg }}"><td>{{ c.pos }}</td><td>{{ c.nome }}<sc-if value="{{ c.adott }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;margin-left:8px;background:oklch(0.86 0.17 92);color:#2A2400;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700;white-space:nowrap">Adottante</span></sc-if></td><td>{{ c.missione }}</td><td style="font-variant-numeric:tabular-nums">{{ c.tempo }}</td><td style="text-align:right;font-variant-numeric:tabular-nums;font-weight:600">{{ c.punti }}</td></tr>
           </sc-for>
         </tbody>
       </table>
@@ -1022,12 +1039,19 @@ class Component extends DCLogic {
   }
   // ---- accesso adottanti
   alberoGioco(a){ const N=this.N0; a=parseInt(a,10)||0; if(!a) return null; return N.includes(a)?a:N[(a-1)%N.length]; }
-  applicaProfilo(){
-    const u=this.utente, S=this.S=this.carica(), m=this.m; m.setCamion(true); if(S.attrezzi&&!S.trAttr){ S.trAttr=true; if(S.attrezzi.trattore) ['trTrincia','trSpandi','trBotte','trCarrello','trPiattaforma'].forEach(k=>S.attrezzi[k]=true); this.persist(); } if(S.attrezzi&&S.attrezzi.camionGelso&&!S.camionRimborsato){ S.camionRimborsato=true; S.soldi+=1000; this.persist(); setTimeout(()=>this.toast('Il camion futuristico di Gelso ora c\'è per tutti: ti ridiamo i 1000 dobloni che avevi speso.'),1500); } this.aggiornaParcheggio(); m.setGenere(S.genere||'contadino'); m.setCaneAcc&&m.setCaneAcc(S.limoAcc);
+    giocaOspite(){ this.utente={u:'_ospite',nome:'Ospite',ospite:true}; try{ localStorage.setItem('limoneto-sessione',JSON.stringify(this.utente)); }catch(e){} this.applicaProfilo(); this.setState({loginErr:'',loginP:'',schermata:'titolo'}); }
+  segnaOspite(r){ if(!this.utente||!this.utente.ospite) return; const S=this.S; S.recOspite=(S.recOspite||[]).concat([{...r,nome:'Tu (ospite)',io:true}]).slice(-60); this.persist(); }
+  // livello dell'adozione: arriva dallo script (colonna pacchetto); altrimenti si ricava dal nome della formula
+  livello(){ const u=this.utente; if(!u||u.ospite) return null; const l=String(u.livello||'').toLowerCase(); if(['bronzo','argento','oro'].includes(l)) return l;
+    const f=String(u.formula||'').toLowerCase(); if(/\boro\b|dal fondo/.test(f)) return 'oro'; if(/argento|spedito|un limone/.test(f)&&!/mezzo/.test(f)) return 'argento'; return 'bronzo'; }
+  // chi giocava da ospite e poi adotta ritrova la sua partita
+  portaOspite(){ const u=this.utente; if(!u||u.ospite) return; try{ const k=this.chiave(), o='limoneto-gioco-v1:_ospite'; if(!localStorage.getItem(k)&&localStorage.getItem(o)&&!localStorage.getItem('limoneto-ospite-passato')){ localStorage.setItem(k,localStorage.getItem(o)); localStorage.setItem('limoneto-ospite-passato',u.u); } }catch(e){} }
+  applicaProfilo(){ this.portaOspite(); const u=this.utente, S=this.S=this.carica(), m=this.m; m.setCamion(true); if(S.attrezzi&&!S.trAttr){ S.trAttr=true; if(S.attrezzi.trattore) ['trTrincia','trSpandi','trBotte','trCarrello','trPiattaforma'].forEach(k=>S.attrezzi[k]=true); this.persist(); } if(S.attrezzi&&S.attrezzi.camionGelso&&!S.camionRimborsato){ S.camionRimborsato=true; S.soldi+=1000; this.persist(); setTimeout(()=>this.toast('Il camion futuristico di Gelso ora c\'è per tutti: ti ridiamo i 1000 dobloni che avevi speso.'),1500); } this.aggiornaParcheggio(); m.setGenere(S.genere||'contadino'); m.setCaneAcc&&m.setCaneAcc(S.limoAcc);
     S.nome=u.nome||u.u;
     if(!S.bonusFormula){ const f=(u.formula||'').toLowerCase(); let msg='';
       msg='Benvenuto! Parti con 1000 dobloni limone: gli attrezzi li compri nello Shop. Ogni 300 punti arrivano 30 nuove piante da coltivare.';
       S.bonusFormula=u.formula||'Vicino di casa'; setTimeout(()=>this.toast(msg),600); }
+    { const l=this.livello(), x={bronzo:500,argento:1000,oro:2000}[l]||0; if(x&&!S.premioAdottante){ S.premioAdottante=l; S.soldi+=x; setTimeout(()=>this.toast(`Grazie per aver adottato un albero: ${x} dobloni limone in regalo!`),3600); } }
     m.setErba(S.erba||m.getErba().map(()=>0.8)); m.livelloPozzo(S.pozzo/1000); m.setPozzo&&m.setPozzo(this.pozzoLav()); this.aggiornaN(false);
     this.N.forEach(n=>this.calcolaFrutti(n,9)); this.N.forEach(n=>this.sync(n));
     m.setAlberoMio(this.alberoGioco(u.albero), u.albero?`n. ${u.albero} · ${(u.nome||u.u).slice(0,16)}`:'');
@@ -1039,13 +1063,13 @@ class Component extends DCLogic {
     if(!u||!p) return this.setState({loginErr:'Scrivi nome utente e password.'});
     this.setState({loginBusy:true,loginErr:''});
     try{
-      let prof=null;
+      let prof=null, attesa=false;
       const cfg=await fetch('accesso-sito.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
       if(cfg&&cfg.url){
         try{
           const ac=window.AbortController?new AbortController():null, tm=setTimeout(()=>ac&&ac.abort(),7000);
           const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({azione:'login',utente:u,password:p}),signal:ac?ac.signal:undefined});
-          clearTimeout(tm); const j=r.ok?await r.json():null; if(j&&j.ok) prof={u,nome:j.nome||u,albero:j.albero,formula:j.formula||'Vicino di casa',token:j.token,url:cfg.url};
+          clearTimeout(tm); const j=r.ok?await r.json():null; if(j&&j.attesa) attesa=true; if(j&&j.ok) prof={u,nome:j.nome||u,albero:j.albero,formula:j.formula||'Vicino di casa',livello:j.livello||'',token:j.token,url:cfg.url};
         }catch(e){}
       }
       if(!prof&&typeof window.verificaAccessoSito==='function'){ try{ prof=await window.verificaAccessoSito(u,p); }catch(e){} }
@@ -1056,6 +1080,7 @@ class Component extends DCLogic {
           if(x) prof={u,nome:x.nome,albero:x.albero,formula:x.formula};
         }catch(e){}
       }
+      if(!prof&&attesa){ this.setState({loginBusy:false,loginErr:'Il pagamento dell\'adozione non risulta ancora arrivato. Intanto puoi giocare gratis.'}); return; }
       if(!prof){ this.setState({loginBusy:false,loginErr:'Nome utente o password non corretti. Riprova, oppure scrivimi su WhatsApp.'}); return; }
       this.utente=prof; try{ localStorage.setItem('limoneto-sessione',JSON.stringify(prof)); }catch(e){}
       this.applicaProfilo(); this.setState({loginBusy:false,loginP:'',schermata:'titolo'});
@@ -1423,8 +1448,9 @@ class Component extends DCLogic {
   fmtT(x){ x=Math.max(0,+x||0); const m=Math.floor(x/60), s=x-m*60; return m+':'+(s<10?'0':'')+s.toFixed(1); }
   secT(t){ if(typeof t==='number') return t; const m=String(t||'').match(/^(\d+):(\d+(?:[.,]\d+)?)$/); return m?(+m[1])*60+parseFloat(m[2].replace(',','.')):1e9; }
   etnaTempo(d){ const tot=+d.totale; if(!(tot>0)) return; const S=this.S, U=this.utente, nome=S.nome||'Contadino', punti=Math.round((+d.molt||1)*100);
+    this.segnaOspite({missione:'etnacross',tempo:this.fmtT(tot),punti});
     const rec=!(S.etnaRecord>0)||tot<S.etnaRecord; if(rec) S.etnaRecord=tot; this.persist();
-    this.recRemoti=(this.recRemoti||[]).concat([{nome,albero:U&&U.albero,missione:'etnacross',tempo:this.fmtT(tot),punti}]);
+    if(!(U&&U.ospite)) this.recRemoti=(this.recRemoti||[]).concat([{nome,albero:U&&U.albero,missione:'etnacross',tempo:this.fmtT(tot),punti}]);
     if(rec) this.toast('Nuovo record personale a Etna Cross: '+this.fmtT(tot)+'!');
     if(U&&U.url&&U.token) fetch(U.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({azione:'classifica-invia',utente:U.u,token:U.token,nome,albero:U.albero,formula:U.formula,missione:'etnacross',punti,tempo:tot,tempoTxt:this.fmtT(tot)})}).then(()=>this.leggiClassifica()).catch(()=>{});
     this.r(); }
@@ -1589,6 +1615,7 @@ class Component extends DCLogic {
   firma(id){ const q=this.S.quaderno.find(x=>x.id===id); if(!q||q.firmato) return; q.firmato=true; if(this.ses&&this.state.schermata==='fine') this.punti('firma','Righe firmate sul quaderno',30); this.persist(); this.r(); }
   esciFine(){
     const s=this.ses, S=this.S;
+    this.segnaOspite({missione:s.tipo,mese:s.mese,punti:s.punti,tempo:Math.round((Date.now()-(s.t0||Date.now()))/1000)});
     const U=this.utente; if(U&&U.url&&U.token) fetch(U.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({azione:'classifica-invia',utente:U.u,token:U.token,nome:S.nome,albero:U.albero,formula:U.formula,missione:s.tipo,mese:s.mese,punti:s.punti,tempo:Math.round((Date.now()-(s.t0||Date.now()))/1000)})}).then(()=>this.leggiClassifica()).catch(()=>{});
     this.torna();
   }
@@ -1634,7 +1661,7 @@ class Component extends DCLogic {
       etnaMoltTxt:st.etna&&st.etna.fase==='esito'?`+${st.etna.dob||0} dobloni`:'', etnaEsitoTxt:st.etna&&st.etna.fase==='esito'?(!(st.etna.dob>0)?'Nessun limone preso questa volta: riprova dalla bancarella.':st.etna.gia?`Hai preso limoni per ${st.etna.dob} dobloni, ma il premio di Etna Cross si prende una volta al giorno.`:`I limoni presi sulla pista valgono ${st.etna.dob} dobloni limone: sono già in cassa.`):'', isConsegna:!!st.consegna, consegnaRef:this.consegnaRef, saltaConsegna:()=>this.fineConsegna(), consegnaKg:st.consegna?`${st.consegna.kg} kg di limoni`:'', consegnaInc:st.consegna?`+${this.fmtE(st.consegna.vis||0)}`:'', vendutiTxt:st.venduti?`${st.venduti.kg} kg a Gelso · +${this.fmtE(st.venduti.inc)}`:'', nomeInput:st.nomeInput,
       loginU:st.loginU, loginP:st.loginP, loginErr:st.loginErr, haLoginErr:!!st.loginErr, loginBusy:st.loginBusy, entraLabel:st.loginBusy?'Controllo…':'Entra',
       onLoginU:e=>this.setState({loginU:e.target.value,loginErr:''}), onLoginP:e=>this.setState({loginP:e.target.value,loginErr:''}), onLoginKey:e=>{ if(e.key==='Enter') this.accedi(); },
-      accedi:()=>this.accedi(), esci:()=>this.esci(), alberoSito:(this.utente&&this.utente.albero)||'—', formula:(this.utente&&this.utente.formula)||'Vicino di casa',
+      accedi:()=>this.accedi(), esci:()=>this.esci(), giocaOspite:()=>this.giocaOspite(), isOspite:!!(this.utente&&this.utente.ospite), haAlbero:!!(this.utente&&!this.utente.ospite), livelloTxt:this.livello()||'', esciLabel:this.utente&&this.utente.ospite?'Ho adottato un albero':'Esci', alberoSito:(this.utente&&this.utente.albero)||'da scegliere', formula:(this.utente&&this.utente.formula)||'Vicino di casa',
       onNome:e=>this.setState({nomeInput:e.target.value}), gioca:()=>this.gioca(), vaiTitolo:()=>this.setState({schermata:'titolo'}), vaiMissioni:()=>this.setState({schermata:'missioni'}),
       apriClassifica:()=>this.apriClassifica(), apriBottega:()=>this.setState({overlay:'bottega'}), apriQuaderno:()=>this.setState({overlay:'quaderno'}), apriAlbum:()=>{ this.sbloccaFig(null); this.setState({overlay:'album'}); }, isAlbum:ov==='album',
       chiudiOverlay:()=>this.chiudiOverlay(), ricomincia:()=>this.ricomincia(), resetLabel:st.confermaReset?'Sicuro? Tocca ancora per cancellare tutto':'Ricomincia da capo',
@@ -1800,7 +1827,10 @@ class Component extends DCLogic {
     base.quadernoVuoto=!S.quaderno.length;
     const fl=st.filtro||'tutte', etn=fl==='etnacross', lista=(()=>{ let L=(this.recRemoti||[]).filter(r=>etn?r.missione==='etnacross':(r.missione!=='etnacross'&&(fl==='tutte'||r.missione===fl)));
       if(etn){ const vis={}; L=L.slice().sort((a,b)=>this.secT(a.tempo)-this.secT(b.tempo)).filter(r=>{ const k=r.nome+'|'+(r.albero||''); if(vis[k]) return false; vis[k]=1; return true; }); } return L.slice(0,10); })();
-    base.classifica=ov!=='classifica'?[]:lista.map((r,i)=>({pos:i+1,nome:r.albero?`${r.nome} · albero n. ${r.albero}`:r.nome,missione:nomiM[r.missione]||r.missione,mese:R.MESI[r.mese]||'',tempo:typeof r.tempo==='number'?`${Math.floor(r.tempo/60)}:${String(r.tempo%60).padStart(2,'0')}`:(r.tempo||'–'),punti:r.punti}));
+    if(this.utente&&this.utente.ospite){ // il punteggio dell'ospite si confronta solo qui, non parte dal dispositivo
+      const mie=(S.recOspite||[]).filter(r=>etn?r.missione==='etnacross':(r.missione!=='etnacross'&&(fl==='tutte'||r.missione===fl))).sort((a,b)=>etn?this.secT(a.tempo)-this.secT(b.tempo):b.punti-a.punti)[0];
+      if(mie){ const tutti=lista.concat([mie]).sort((a,b)=>etn?this.secT(a.tempo)-this.secT(b.tempo):b.punti-a.punti); lista.length=0; tutti.forEach(r=>lista.push(r)); } }
+    base.classifica=ov!=='classifica'?[]:lista.map((r,i)=>({pos:r.io&&i>=10?'–':i+1,adott:!!r.albero,bg:r.io?'oklch(0.86 0.17 92 / 0.28)':'transparent',nome:r.albero?`${r.nome} · albero n. ${r.albero}`:r.nome,missione:nomiM[r.missione]||r.missione,mese:R.MESI[r.mese]||'',tempo:typeof r.tempo==='number'?`${Math.floor(r.tempo/60)}:${String(r.tempo%60).padStart(2,'0')}`:(r.tempo||'–'),punti:r.punti}));
     base.classificaVuota=!lista.length; base.classColPunti=etn?'Prezzo':'Punti'; if(etn) base.classifica.forEach(x=>{ x.punti='×'+(x.punti/100).toFixed(2).replace('.',','); });
     base.filtri=[['tutte','Tutte'],['concime','Concimare'],['potatura','Potare'],['raccolta','Raccogliere'],['erba','Erba'],['irrigazione','Irrigare'],['etnacross','Etna Cross · tempi']].map(([id,nm])=>({nome:nm,bg:fl===id?'var(--color-accent)':'transparent',fg:fl===id?'var(--color-bg)':'var(--color-text)',onClick:()=>this.setState({filtro:id})}));
     return base;
