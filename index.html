@@ -614,7 +614,7 @@
       <div style="position:relative;width:min(420px,100%);max-height:100%;overflow-y:auto;background:var(--color-bg);box-shadow:var(--shadow-lg);border-radius:var(--radius-md);padding:28px 30px;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-2)">
         <button class="btn btn-ghost" onClick="{{ toggliPausa }}" aria-label="Chiudi" style="position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;color:#ffffff;font-size:24px;z-index:2"><i class="ph-duotone ph-x"></i></button>
         <div style="font-family:var(--font-heading);font-weight:600;font-size:32px;margin-bottom:6px">Pausa</div>
-        <div style="margin:-6px 0 4px;font-size:13px;color:var(--color-text)">Versione 152 · 23 dicembre 2026</div>
+        <div style="margin:-6px 0 4px;font-size:13px;color:var(--color-text)">Versione 153 · 23 dicembre 2026</div>
         <button class="btn btn-primary" onClick="{{ toggliPausa }}" style="font-size:18px;min-height:52px">{{ pausaTorna }}</button>
         <button class="btn btn-secondary" onClick="{{ apriBottega }}" style="font-size:18px;min-height:52px">Shop</button>
         <button class="btn btn-secondary" onClick="{{ apriQuaderno }}" style="font-size:18px;min-height:52px">Quaderno di campagna</button>
@@ -826,7 +826,7 @@
 
   <sc-if value="{{ isAereo }}" hint-placeholder-val="{{ false }}">
     <div style="position:absolute;inset:0;z-index:36;background:#e4f3ff">
-      <iframe src="aereo/index.html?da=limoneto&v=16" title="L'aereo di foglie di limone" allow="accelerometer; gyroscope; autoplay; fullscreen; screen-wake-lock" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
+      <iframe src="aereo/index.html?da=limoneto&v=17" title="L'aereo di foglie di limone" allow="accelerometer; gyroscope; autoplay; fullscreen; screen-wake-lock" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
     </div>
   </sc-if>
 
@@ -1178,7 +1178,7 @@ class Component extends DCLogic {
   risolvi(t,i){ const v=this.R.MISSIONI[t].mesi[i].v; if(v==='secca'){ if(t==='concime') return this.S.secca?'si':'no'; if(t==='raccolta') return this.S.secca?'si':'quasi'; } return v; }
 
   // ---- navigazione
-  gioca(){ if(!this.utente) return this.setState({schermata:'login'}); this.persist(); if(!this.S.videoVisto) return this.setState({videoIntro:true}); this.setState({schermata:this.S.genere?'missioni':'genere'}); }
+  gioca(){ if(!this.utente) return this.setState({schermata:'login'}); this.persist(); this.setState({schermata:this.S.genere?'missioni':'genere'}); }
   giroCampagna(){ if(!this.utente) return this.setState({schermata:'login'}); if(!this.m) return; this.persist(); const S=this.S, d=new Date(), mese=d.getMonth();
     this.ses={tipo:'giro',giro:true,mese,verdetto:'si',cambi:0,secca:false,t0:Date.now(),attiva:false,chiusa:false,punti:0,righe:[],fatti:{},ora:9,carico:0,caricoV:0,camionKg:0,camionV:0,guida:false,venduto:0,incasso:0,fase:1,fin:this.R.FINESTRA(mese),erbaPerc:0,speso:0,avvisato:false,giorno:d.getDate(),al:null,scava:null,meravN:null,limoKey:null,meteo:{},eventi:[],prezzo:0,daRaccogliere:0};
     this.entra(); this.toast('Un giro libero nel limoneto: niente lavori e niente orologio. Dal menu Pausa torni al menu principale.'); }

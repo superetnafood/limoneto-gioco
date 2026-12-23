@@ -202,7 +202,7 @@ html.limoneto .premio{display:block}
         <li><b>Combo:</b> se prendi una moneta dopo l'altra senza pause, ognuna vale di più, fino al triplo.</li>
         <li><b>Rimbalzi:</b> se tocco l'erba veloce e senza picchiare, rimbalzo e riparto. Al massimo due volte per volo.</li>
         <li><b>Obiettivi:</b> nel riepilogo e nell'officina trovi tre obiettivi: completali per avere monete in più.</li>
-        <li><b>Salire e scendere:</b> da Pieghe affilate al livello 3 compaiono i pulsanti Sali e Scendi. Tieni premuto Sali (o lo schermo, o la freccia su) e salgo con un angolo dolce; tieni premuto Scendi (o la freccia giù) e scendo. Le alette fanno da sole: se vado piano salgo meno, così non vado in stallo. Quando lasci torno a planare dritto.</li>
+        <li><b>Salire e scendere:</b> da Pieghe affilate al livello 2 compaiono i pulsanti Sali e Scendi. Tieni premuto Sali (o lo schermo, o la freccia su) e salgo con un angolo dolce; tieni premuto Scendi (o la freccia giù) e scendo. Le alette fanno da sole: se vado piano salgo meno, così non vado in stallo. Quando lasci torno a planare dritto.</li>
         <li><b>Razzo:</b> tocca Razzo una volta per accenderlo e resta acceso finché c'è carburante; toccalo di nuovo per spegnerlo. Da PC puoi anche tenere premuta la barra spaziatrice (o il tasto R). Così con l'altro dito usi Sali e Scendi.</li>
         <li><b>Monete:</b> segnano la rotta migliore per il mio aereo così com'è adesso. Seguile con Sali e Razzo: dove finiscono, è il punto più lontano che posso raggiungere. Più in basso ci sono altre file: il volo con il solo razzo senza Sali, la planata senza razzo e una fila radente sull'erba. Ogni potenziamento sposta la rotta più in là.</li>
         <li><b>Insidie:</b> quando hai le alette arrivano i temporali, nuvole scure proprio sulla rotta migliore che mi spingono giù e mi rallentano: girateci intorno con Sali o Scendi. Anche gli uccelli diventano un ostacolo: se ne prendo uno rallento. Le correnti calde, colonne luccicanti vicino alla rotta bassa, invece mi portano su.</li>
@@ -228,7 +228,7 @@ const nf=(n,d=0)=>n.toLocaleString('it-IT',{maximumFractionDigits:d});
 
 const UP=[
  {id:'elastico',name:'Elastico',desc:'Mi lancia più veloce.',base:25,max:12,fmt:l=>`${nf(14+3.5*l,1)} m/s`},
- {id:'ali',name:'Pieghe affilate',desc:'Taglio l’aria con meno attrito. Al livello 3 mi monti le alette posteriori e compare il pulsante Sali.',base:30,max:12,fmt:l=>`attrito ${Math.round(87*.88**l)}%`},
+ {id:'ali',name:'Pieghe affilate',desc:'Taglio l’aria con meno attrito. Al livello 2 mi monti le alette posteriori e compare il pulsante Sali.',base:30,max:12,fmt:l=>`attrito ${Math.round(87*.88**l)}%`},
  {id:'carta',name:'Foglie leggere',desc:'Mi sostengo meglio e plano più a lungo.',base:40,max:10,fmt:l=>`portanza ${Math.round(100*(1+.09*l))}%`},
  {id:'rampa',name:'Rampa',desc:'Parto più in alto.',base:35,max:10,fmt:l=>`${2+3*l} m`},
  {id:'razzo',name:'Razzo',desc:'Un tocco e mi spingo in avanti finché c’è carburante.',base:80,max:10,fmt:l=>l?`${nf(1.8*l,1)} s di spinta`:'non ce l’ho'},
@@ -257,9 +257,9 @@ function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.lv)ret
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 let st=load();
 const lv=id=>Math.max(1,st.lv[id]||0);
-const alette=()=>lv('ali')>=3;
-const cost=(u,l)=>Math.round(u.base*1.55**l);
-const stats=()=>({v0:14+3.5*lv('elastico'),kD:.026*.88**lv('ali'),kL:.06*(1+.09*lv('carta')),ramp:2+3*lv('rampa'),fuel:1.8*lv('razzo'),mult:1+.25*lv('zecca')});
+const alette=()=>lv('ali')>=2;
+const cost=(u,l)=>Math.round(u.base*.75*1.4**l);
+const stats=()=>({v0:14+3.5*lv('elastico'),kD:.023*.88**lv('ali'),kL:.066*(1+.09*lv('carta')),ramp:2+3*lv('rampa'),fuel:1.8*lv('razzo'),mult:1+.25*lv('zecca')});
 
 let dpr=1,W=0,H=0,F=1,cx=0,cy=0;
 let S=stats(),state='aim',plane,coins=[],insidie=[],colpiti=new Set(),tempo=0,pops=[],boosting=false,flightT=0;
@@ -309,7 +309,7 @@ function makeCoins(){
   x=380;while(x<fineMax-30){const yb=quotaSu(planata,x);insidie.push({tipo:'corrente',x,y:Math.max(0,yb-14),h:42,r:5.5});x+=520+Math.random()*320}
 }
 /* livello bonus dopo i 4.000 m: monete d'oro e temporali fino a 5.500 m */
-const BONUS_FINE=5500,PERFETTO=.9;
+const BONUS_FINE=5500,PERFETTO=.8;
 /* obiettivi: sempre tre attivi, si completano in un volo solo */
 const tondo5=n=>Math.max(5,Math.round(n/5)*5),tondo10=n=>Math.max(10,Math.round(n/10)*10);
 const TIPI_OBI={
@@ -371,15 +371,15 @@ function update(dt){
   const b=boosting&&p.fuel>0;if(b){p.fuel=Math.max(0,p.fuel-dt);if(p.fuel<=0)razzoOff();}p.boost=b;
   integ(p,dt,b,inY,0);
   for(const o of insidie){if(Math.abs(o.x-p.x)>o.r+1)continue;
-    if(o.tipo==='temporale'&&Math.hypot(o.x-p.x,o.y-p.y)<o.r){p.v=Math.max(4,p.v-10*dt);p.g=Math.max(-1.2,p.g-1.6*dt);if(!o.preso){o.preso=true;suonoTuono();avvisa('Temporale! Mi spinge giù e mi rallenta')}}
+    if(o.tipo==='temporale'&&Math.hypot(o.x-p.x,o.y-p.y)<o.r){p.v=Math.max(6,p.v-5*dt);p.g=Math.max(-1.2,p.g-.8*dt);if(!o.preso){o.preso=true;suonoTuono();avvisa('Temporale! Mi spinge giù e mi rallenta')}}
     if(o.tipo==='corrente'&&p.y>o.y&&p.y<o.y+o.h&&Math.abs(o.x-p.x)<o.r){p.g=Math.min(.6,p.g+1.1*dt);p.v+=1.5*dt;volo.corrente=true;if(!o.preso){o.preso=true;avvisa('Corrente calda: mi porta su!')}}}
-  if(alette())for(const u of stormi(tempo)){if(Math.abs(u.x-p.x)>1.6||Math.abs(u.y-p.y)>1.6||Math.abs(u.z-p.z)>1.8)continue;const key=u.k+'-'+u.i;if(colpiti.has(key))continue;
-    colpiti.add(key);p.v*=.78;p.g-=.12;combo=0;pops.push({x:u.x,y:u.y+1,z:0,t:0,txt:'Botta!'});suonoBotta();vibra(60)}
-  if(p.y<=0){if((p.rimb||0)<2&&p.v>10&&p.g>-.6){p.rimb=(p.rimb||0)+1;volo.rimb=p.rimb;p.y=.05;p.g=Math.min(.38,-p.g*.6+.14);p.v*=.74;pops.push({x:p.x,y:1.5,z:0,t:0,txt:'Rimbalzo!'});suonoBotta();vibra(20)}
+  if(alette())for(const u of stormi(tempo)){if(Math.abs(u.x-p.x)>1.2||Math.abs(u.y-p.y)>1.2||Math.abs(u.z-p.z)>1.4)continue;const key=u.k+'-'+u.i;if(colpiti.has(key))continue;
+    colpiti.add(key);p.v*=.9;p.g-=.05;combo=0;pops.push({x:u.x,y:u.y+1,z:0,t:0,txt:'Botta!'});suonoBotta();vibra(60)}
+  if(p.y<=0){if((p.rimb||0)<3&&p.v>8&&p.g>-.7){p.rimb=(p.rimb||0)+1;volo.rimb=p.rimb;p.y=.05;p.g=Math.min(.38,-p.g*.6+.14);p.v*=.74;pops.push({x:p.x,y:1.5,z:0,t:0,txt:'Rimbalzo!'});suonoBotta();vibra(20)}
     else{p.y=0;p.g=0;p.ground=true;p.v*=.75;p.boost=false}}
   for(const c of coins){
-    if(c.got||Math.abs(c.x-p.x)>2.8)continue;
-    if(Math.hypot(c.x-p.x,c.y-p.y)<2.8){c.got=true;combo=flightT-comboT<1.4?Math.min(5,combo+1):1;comboT=flightT;volo.comboMax=Math.max(volo.comboMax,combo);volo.monete++;
+    if(c.got||Math.abs(c.x-p.x)>3.6)continue;
+    if(Math.hypot(c.x-p.x,c.y-p.y)<3.6){c.got=true;combo=flightT-comboT<1.4?Math.min(5,combo+1):1;comboT=flightT;volo.comboMax=Math.max(volo.comboMax,combo);volo.monete++;
       const v=Math.round((c.oro?15:5)*S.mult*(1+(combo-1)*.5));p.loot+=v;pops.push({x:c.x,y:c.y,z:c.z,t:0,txt:'+'+v});suonoMoneta(combo)}
   }
   const ln=livelloDi(p.x);if(ln>livVolo){livVolo=ln;const v=Math.round(25*ln*S.mult);p.loot+=v;if(S.fuel>0)p.fuel=Math.min(S.fuel,p.fuel+S.fuel/4);annunciaLivello(ln,v)}
@@ -390,7 +390,7 @@ function update(dt){
 
 function land(){
   if(state!=='fly')return;state='done';boosting=false;$('#boost').classList.remove('on');
-  const d=Math.max(0,plane.x),dc=Math.floor(d*S.mult),tot=dc+plane.loot,rec=d>st.best;
+  const d=Math.max(0,plane.x),dc=Math.floor(d*S.mult*1.5),tot=dc+plane.loot,rec=d>st.best;
   const fatti=controllaObi({...volo,d,liv:plane.bonus?5:livelloDi(d)});if(fatti.length){suonoLivello();vibra(40)}
   const prima=st.flights;st.coins+=tot;st.flights++;st.livMax=Math.max(st.livMax||1,livelloDi(d));$('#rSblocco').hidden=!(prima<3&&st.flights>=3);if(rec)st.best=d;save();
   $('#rTitle').textContent=plane.arrivato?'Ho sorvolato l’Etna!':plane.bonus?'Sono arrivato all’Etna!':'Sono atterrato!';$('#rDist').textContent=nf(d,1)+' m';$('#rLiv').textContent=plane.arrivato?'Bonus completato!':plane.bonus?'Livello bonus':livelloDi(d)+' · '+LIVELLI[livelloDi(d)-1];st.arrivi=(st.arrivi||0)+(plane.bonus?1:0);$('#rRec').hidden=!rec;
@@ -680,7 +680,7 @@ function hud(){
     const rk=st.best/PERCORSO;$('#progRec').hidden=!(st.best>0&&rk<=1);$('#progRec').style.bottom=(rk*100)+'%'}
   let h='';
   if(state==='aim'&&!dragging){const o=(st.obi||[])[0];h=st.flights>=1&&o?`Obiettivo: ${testoObi(o)} · +${nf(o.premio)} monete`:'Tieni premuto: la fionda sale e scende. Lascia nella zona verde per un lancio perfetto.'}
-  else if(state==='fly'&&!p.ground&&flightT<3.5)h=alette()?(S.fuel>0?'Tocca Razzo una volta: resta acceso. Poi tieni Sali (o lo schermo) per salire, Scendi per scendere.':'Tieni premuto Sali (o lo schermo) per salire, Scendi per scendere; lascia e plano da solo.'):'Per ora plano da solo. Con Pieghe affilate al livello 3 avrai il pulsante Sali.';
+  else if(state==='fly'&&!p.ground&&flightT<3.5)h=alette()?(S.fuel>0?'Tocca Razzo una volta: resta acceso. Poi tieni Sali (o lo schermo) per salire, Scendi per scendere.':'Tieni premuto Sali (o lo schermo) per salire, Scendi per scendere; lascia e plano da solo.'):'Per ora plano da solo. Con Pieghe affilate al livello 2 avrai il pulsante Sali.';
   else if(state==='fly'&&p.ground)h='Tocco terra, sto scivolando sull’erba…';
   $('#hint').textContent=h;{const hb=document.querySelector('.topbar');$('#hint').style.top=((hb?hb.offsetTop+hb.offsetHeight:60)+10)+'px'}
 }
@@ -739,7 +739,7 @@ function renderCtrl(){
   $('#icFull').setAttribute('d',on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}
 function compraRapido(){const poss=UP.filter(u=>lv(u.id)<u.max&&st.coins>=cost(u,lv(u.id)));if(!poss.length)return null;
   // prima le alette, poi il più economico
-  return (lv('ali')<3&&poss.find(u=>u.id==='ali'))||poss.sort((a,b)=>cost(a,lv(a.id))-cost(b,lv(b.id)))[0]}
+  return (lv('ali')<2&&poss.find(u=>u.id==='ali'))||poss.sort((a,b)=>cost(a,lv(a.id))-cost(b,lv(b.id)))[0]}
 function renderBuy(){const b=$('#rBuy'),u=state==='done'?compraRapido():null;b.hidden=!u;if(u)b.innerHTML=`Potenzia ${u.name} · <span class="coin"></span> ${nf(cost(u,lv(u.id)))}`;b.dataset.id=u?u.id:''}
 $('#rBuy').addEventListener('click',()=>{const u=UP.find(x=>x.id===$('#rBuy').dataset.id);if(!u)return;const l=lv(u.id),c=cost(u,l);if(l>=u.max||st.coins<c)return;st.coins-=c;st.lv[u.id]=l+1;save();S=stats();suonoMoneta(4);avvisa(`${u.name}: livello ${l+1}`);renderShop()});
 function renderWallet(){$('#livW').textContent=(st.livMax||1)+' di 5';$('#coins').textContent=nf(st.coins);$('#best').textContent=nf(st.best,1)+' m';$('#flights').textContent=nf(st.flights)}
@@ -814,7 +814,7 @@ let last=performance.now(),acc=0;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   tempo=now/1000;
-  if(state==='aim'&&dragging&&!menuAperto){power+=pDir*dt/1.05;if(power>=1){power=1;pDir=-1}if(power<=.45){power=.45;pDir=1}}
+  if(state==='aim'&&dragging&&!menuAperto){power+=pDir*dt/(power>=PERFETTO?2.2:1.05);if(power>=1){power=1;pDir=-1}if(power<=.45){power=.45;pDir=1}}
   let ty=0;
   // stabilità di base: anche senza alette l'aereo non va in stallo e plana dritto
   if(state==='fly'&&!plane.ground&&!alette())ty=Math.max(-.6,Math.min(.3,(-.05-plane.g)*3))*.6;

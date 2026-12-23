@@ -1,4 +1,4 @@
-const CACHE = 'limoneto-gioco-v152';
+const CACHE = 'limoneto-gioco-v153';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icona-192.png', './icona-512.png', './icona-maskable.png'];
 
 self.addEventListener('install', (e) => {
