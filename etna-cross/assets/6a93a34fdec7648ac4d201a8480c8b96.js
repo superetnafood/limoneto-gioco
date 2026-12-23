@@ -1,7 +1,7 @@
 /* Circuito da cross sull'Etna — terra lavica. v2 "cinematica"
    Richiede three.js r128 (window.THREE) e camion-futuristico.js (window.CamionFuturistico).
    Uso: const g = CircuitoEtna({host, canvas, onHud, cassette, ora, avvio});
-        g.press('up'|'down'|'left'|'right', bool); g.reset(); g.cycleCam(); g.toggleCine();
+        g.press('up'|'down'|'left'|'right', bool); g.tilt(-1..1|null) sterzo analogico (giroscopio, +1 = sinistra); g.reset(); g.cycleCam(); g.toggleCine();
         g.setOra('giorno'|'tramonto'); g.setCassette(bool); g.destroy(); */
 (function(){
 'use strict';
@@ -526,7 +526,7 @@ function CircuitoEtna(opts){
     const vF0=vF,vy0=car.vy,wasGround=car.ground;
     const d=Ds(car.x,car.z),on=d<HW+0.8,mud=mudAt(car.x,car.z),vmax=on?27:TH.presa.vFuori;
     car.mu=lerp(on?TH.presa.pista:TH.presa.fuori,TH.presa.pozza,smst((mud-0.15)/0.6));
-    const st=auto?ap.st:(K.left||Kt.left?1:0)-(K.right||Kt.right?1:0),up=finita&&!auto?false:auto?ap.up:(K.up||Kt.up),dn=finita&&!auto?car.vF>0.5:auto?ap.dn:(K.down||Kt.down);
+    const kst=(K.left||Kt.left?1:0)-(K.right||Kt.right?1:0),st=auto?ap.st:(kst===0&&Kt.tilt!=null?Kt.tilt:kst),up=finita&&!auto?false:auto?ap.up:(K.up||Kt.up),dn=finita&&!auto?car.vF>0.5:auto?ap.dn:(K.down||Kt.down);
     car.steer+=(st-car.steer)*Math.min(1,dt*7);car.gas=up?1:0;
     if(car.ground){
       let aE,drive=true;
@@ -809,6 +809,7 @@ function CircuitoEtna(opts){
 
   const api={
     press(n,v){if(n in K){Kt[n]=!!v;if(v)takeOver();}},
+    tilt(v){Kt.tilt=(v==null||!isFinite(v))?null:Math.max(-1,Math.min(1,v));},
     reset(){placeAt(idx);camSnap=true;noBlur=2;say('Rimesso in pista',1);},
     cycleCam(){if(cine){newShot();return;}camMode=(camMode+1)%3;camSnap=true;noBlur=2;},
     toggleCine(){cine=!cine;auto=cine;shot=null;camSnap=true;noBlur=2;if(!cine){camMode=0;say('Guida',1);}},
